@@ -18,6 +18,7 @@ pub enum ContractError {
     BrandOrAccountIdExclusivity, // E033
     BrandExists,                 // E034
     AccountCreationFailed,       // E035
+    FactoryFrozen,               // E036
 }
 
 impl ContractError {
@@ -43,6 +44,7 @@ impl ContractError {
             }
             ContractError::BrandExists => "E034: brand already exists",
             ContractError::AccountCreationFailed => "E035: account creation failed",
+            ContractError::FactoryFrozen => "E036: factory is frozen",
         }
     }
 }

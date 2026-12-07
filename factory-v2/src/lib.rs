@@ -178,11 +178,15 @@ impl FactoryContract {
             .unwrap_or_default()
     }
 
+    #[allow(unreachable_code, unused_variables)]
     pub fn add_wallet(
         &mut self,
         blockchain_id: BlockchainId,
         blockchain_address: BlockchainAddress,
     ) {
+        // Frozen: the factory no longer creates accounts or changes wallet links. Views still work.
+        env::panic_str(ContractError::FactoryFrozen.message());
+
         let blockchain_address =
             Self::internal_normalize_blockchain_address(&blockchain_id, blockchain_address);
         let account_id = env::predecessor_account_id();
@@ -211,11 +215,15 @@ impl FactoryContract {
             .push((blockchain_id, blockchain_address));
     }
 
+    #[allow(unreachable_code, unused_variables)]
     pub fn remove_wallet(
         &mut self,
         blockchain_id: BlockchainId,
         blockchain_address: BlockchainAddress,
     ) {
+        // Frozen: the factory no longer creates accounts or changes wallet links. Views still work.
+        env::panic_str(ContractError::FactoryFrozen.message());
+
         let blockchain_address =
             Self::internal_normalize_blockchain_address(&blockchain_id, blockchain_address);
         let account_id = env::predecessor_account_id();
@@ -246,6 +254,7 @@ impl FactoryContract {
             });
     }
 
+    #[allow(unreachable_code, unused_variables)]
     #[payable]
     pub fn create_account(
         &mut self,
@@ -256,6 +265,9 @@ impl FactoryContract {
         brand: Option<String>,
         account_id: Option<String>,
     ) -> Promise {
+        // Frozen: the factory no longer creates accounts or changes wallet links. Views still work.
+        env::panic_str(ContractError::FactoryFrozen.message());
+
         let blockchain_address =
             Self::internal_normalize_blockchain_address(&blockchain_id, blockchain_address);
         assert!(
